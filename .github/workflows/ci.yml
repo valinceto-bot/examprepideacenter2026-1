@@ -1,0 +1,32 @@
+name: Idea Center API Tests CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+env:
+  DOTNET_VERSION: "8.0.x"
+  PROJECT_FILE: "Idea centerEXAMPREP2026.csproj"
+  BUILD_CONFIGURATION: "Release"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore "${{ env.PROJECT_FILE }}"
+
+      - name: Build project
+        run: dotnet build "${{ env.PROJECT_FILE }}" --configuration ${{ env.BUILD_CONFIGURATION }} --no-restore
+
+      - name: Run tests
+        run: dotnet test "${{ env.PROJECT_FILE }}" --configuration ${{ env.BUILD_CONFIGURATION }} --no-build --verbosity normal
